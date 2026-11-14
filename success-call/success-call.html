@@ -107,7 +107,7 @@
 
 <header>
   <h1>Privacy Policy for Success Call</h1>
-  <p class="updated">Last updated: 14 October 2026</p>
+  <p class="updated">Last updated: 15 November 2026</p>
 </header>
 
 <p>Thank you for choosing Success Call (&ldquo;we,&rdquo; &ldquo;us,&rdquo;
@@ -157,12 +157,19 @@ local app storage and SQLite database:</p>
   <li>A cached copy of prayer times, Hijri calendar data and the masjid map
   listing, so the app works offline</li>
 </ul>
-<p>This data stays on your device. Uninstalling the app deletes it.</p>
+<p>We never receive this data. Uninstalling the app deletes it from your
+device.</p>
+<p><strong>Android device backup:</strong> if you have Google's device backup
+turned on in your phone's settings, Android may include the app's settings in
+the backup stored in <em>your own</em> Google account, and restore them when you
+reinstall the app or set up a new phone. That backup is made by Android, is
+controlled from your device's backup settings, and is not accessible to us.</p>
 
-<h3>Home screen widget (Android and iOS)</h3>
-<p>The optional &ldquo;Next Prayer&rdquo; home screen widget reads the prayer
-times already cached on your device to display the next prayer. It does not
-make its own network requests and does not send any data anywhere.</p>
+<h3>Home screen widgets and lock screen (Android and iOS)</h3>
+<p>The optional &ldquo;Next Prayer&rdquo; and &ldquo;Prayer List&rdquo; home
+screen widgets, and on Android the optional lock-screen notification showing
+the next prayer, read the prayer times already cached on your device. They do
+not make their own network requests and do not send any data anywhere.</p>
 
 <hr>
 
@@ -181,13 +188,15 @@ do not receive, store or have access to those logs.</p>
 
 <h3>2. Masjid map tiles, navigation and reporting</h3>
 <p>The <strong>masjid map</strong> screen shows mosque locations across Sri
-Lanka. Pin locations are sourced from
+Lanka. The listing is compiled by us from
 <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap
-contributors</a> and the
+contributors</a>, the
 <a href="https://docs.overturemaps.org/attribution" rel="noopener">Overture Maps
-Foundation</a>, bundled into the static listing described above &mdash; the app
-does not query these projects live or send your location to them. We do not
-use Google Maps or any Google location data to display the map.</p>
+Foundation</a>, publicly listed places on Google Maps, and corrections sent in
+by the community. It is bundled into the static listing described above &mdash;
+the app does not query any of these sources live and never sends your location
+to them. The map itself is drawn with OpenStreetMap imagery, not the Google
+Maps service.</p>
 <p>The map's background tiles (the map imagery itself) are loaded directly from
 OpenStreetMap's tile servers (<code>tile.openstreetmap.org</code>) as you pan
 and zoom. Like any web request, this exposes your <strong>IP address</strong>
@@ -195,17 +204,18 @@ to OpenStreetMap's infrastructure to deliver the map image; no other data
 about you is sent.</p>
 <p><strong>External navigation and issue reporting:</strong> When viewing a
 masjid's details, you may choose to tap for driving directions. This hands off
-the destination coordinates to your device's external map application (such as
-Apple Maps on iOS, or your preferred navigation app on Android via a standard
-map intent). If you tap to report a correction or a missing masjid, the app opens
+the masjid's location to an external map application or website (Apple Maps
+on iOS, Google Maps or your preferred navigation app elsewhere). Only the
+masjid's location is passed on, never yours; what happens next is governed by
+that application's own privacy policy. If you tap to report a correction or a missing masjid, the app opens
 WhatsApp with a pre-filled message containing the mosque's public details; no
 message is sent unless you review and send it yourself.</p>
 
 <h3>3. Connectivity check</h3>
-<p>Before deciding how to deliver a prayer notification, the app makes a
-lightweight request to <code>one.one.one.one</code> (a public Cloudflare
-endpoint) purely to test whether an internet connection exists. No data about
-you is sent; Cloudflare processes your IP address as it would for any request.</p>
+<p>Before downloading anything, the app asks your device's operating system
+whether a network connection (Wi-Fi, mobile data or Ethernet) is available.
+This check happens entirely on your device: it sends no request to any server
+and shares nothing with us or with any third party.</p>
 
 <h3>4. Prayer notifications (Firebase Cloud Messaging)</h3>
 <p><em>Android and iOS only.</em></p>
@@ -216,7 +226,7 @@ Cloud Messaging. This involves:</p>
   identifies your app installation so a notification can reach it. It is not
   linked to your identity.</li>
   <li>A <strong>topic subscription</strong> matching your selected prayer zone
-  (for example <code>newZones_Zone4</code>), so your device receives alerts for
+  (for example <code>prayer_newZones_Zone4</code>), so your device receives alerts for
   the right zone. This tells our messaging provider which zone you chose, but
   nothing about who you are.</li>
 </ul>
@@ -302,7 +312,8 @@ accounts, messaging features or user-generated content.</p>
   <li>We operate no user database, so there is no store of personal data to
   breach.</li>
   <li>Uninstalling the app removes all locally stored data and invalidates the
-  notification token.</li>
+  notification token. A copy of your settings may remain in your own Google
+  account if Android device backup is on (see above).</li>
 </ul>
 
 <h2>Sharing</h2>
@@ -320,7 +331,9 @@ generated on your device, and we do not receive a copy of it.</p>
   and to show alerts without a network connection (though map tile images
   need a connection to load).</li>
   <li><strong>Delete everything</strong> by uninstalling the app, or by using
-  <em>Reset App</em> in Settings.</li>
+  <em>Reset App</em> in Settings. To also remove settings saved by Android
+  device backup, manage or turn off backup in your device's Google backup
+  settings.</li>
 </ul>
 
 <h2>Donations</h2>
@@ -335,9 +348,10 @@ or store payment card details.</p>
   <tbody>
     <tr><td>Google Firebase Cloud Messaging</td><td>Prayer notifications</td><td>Android, iOS</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a></td></tr>
     <tr><td>GitHub Pages</td><td>Hosting prayer-time data files, Hijri calendar, masjid directory and audio files</td><td>All</td><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub</a></td></tr>
-    <tr><td>Cloudflare (<code>one.one.one.one</code>)</td><td>Connectivity check only</td><td>Android, iOS, Windows</td><td><a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a></td></tr>
     <tr><td>OpenStreetMap</td><td>Masjid map tile imagery, and mosque location data (via Overture/OSM) bundled into our hosted listing</td><td>All</td><td><a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">OSM Foundation</a></td></tr>
     <tr><td>Overture Maps Foundation</td><td>Mosque location data bundled into our hosted listing (no live queries)</td><td>All</td><td><a href="https://docs.overturemaps.org/attribution" rel="noopener">Overture</a></td></tr>
+    <tr><td>Google Maps</td><td>Some mosque locations in our hosted listing (no live queries); opened only if you tap for directions</td><td>All</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a></td></tr>
+    <tr><td>Android device backup</td><td>Optional backup of app settings to your own Google account, controlled in device settings</td><td>Android</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a></td></tr>
     <tr><td>Google Play</td><td>App distribution and in-app updates</td><td>Android</td><td><a href="https://policies.google.com/privacy" rel="noopener">Google</a></td></tr>
     <tr><td>Apple App Store</td><td>App distribution</td><td>iOS</td><td><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a></td></tr>
   </tbody>
