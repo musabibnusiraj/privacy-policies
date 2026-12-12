@@ -108,7 +108,7 @@
 
 <header>
   <h1>Privacy Policy for Masjid Prayer Display SriLanka</h1>
-  <p class="updated">Last updated: 5 October 2026</p>
+  <p class="updated">Last updated: 12 December 2026</p>
   <p class="identity">App: <strong>Masjid Prayer Display SriLanka</strong> &middot;
   Developer: <strong>Aimzcode</strong> &middot;
   Package: <code>dev.aimzcode.successcall</code></p>
@@ -128,7 +128,10 @@ masjid halls.</p>
   tracking SDKs. It never accesses your device's location. To let a masjid's
   prayer settings sync across the devices showing that masjid's display, the
   app stores the masjid's prayer configuration (not personal data about you)
-  in a cloud database, using an anonymous, unidentifiable device credential.</p>
+  in a cloud database, using an anonymous, unidentifiable device credential.
+  That record also carries basic technical details of the display device
+  (such as its model and Android version) so the masjid's administrators can
+  see which displays are running and keep them up to date.</p>
 </div>
 
 <hr>
@@ -160,6 +163,12 @@ itself:</p>
   <li>A cached copy of prayer times and Hijri calendar data, so the display
   keeps working offline</li>
   <li>An internal masjid record code generated when you set up the display</li>
+  <li>A random installation ID that tells this installation apart from other
+  displays</li>
+  <li>The optional <strong>settings PIN</strong> (if you turn it on), kept only
+  as a salted, one-way hash and never uploaded anywhere</li>
+  <li>The support phone number shown in Settings, and whether the display
+  has been activated</li>
 </ul>
 <p>This data stays on the device. Uninstalling the app, or using <em>Reset
 App</em> in Settings, deletes it from that device.</p>
@@ -181,10 +190,34 @@ display, never anything that identifies you personally:</p>
   <li>The display's app settings (language, theme, clock style, what's shown
   on screen, and similar preferences) &mdash; so another display for the same
   masjid shows the same setup</li>
+  <li>An optional support phone number that the masjid's administrator may set
+  for that display</li>
 </ul>
 <p>We do <strong>not</strong> collect your name, contact details, precise
 location, or anything about how you personally use the app in this record
 &mdash; only the masjid's prayer-display configuration.</p>
+
+<h3>Device information reported to the masjid record</h3>
+<p>Each display also reports technical details about the device it runs on, so
+administrators using our management dashboard can tell displays apart and know
+which app version each one has. This is information about the hardware and the
+app, not about you:</p>
+<ul>
+  <li>Device brand, manufacturer, model and product/hardware names, and
+  whether it is a TV/box or another kind of device</li>
+  <li>Android version, system build identifier and whether it is a physical
+  device</li>
+  <li>App package name and version, and the random installation ID</li>
+  <li>The time the information was last updated</li>
+</ul>
+<p>It does not include your name, phone number, advertising ID, contacts,
+accounts, location, or the Wi-Fi network you use. The dashboard can also ask a
+display to check for an app update.</p>
+
+<h3>Activation code</h3>
+<p>During setup the app may ask for a short one-time activation code supplied
+by us. The app checks the code against our database and marks it as used by the
+display's anonymous credential. No personal information is involved.</p>
 
 <h3>Anonymous device credential (Firebase Authentication)</h3>
 <p>To control which device may create or update a masjid's record, the app
@@ -204,7 +237,9 @@ involve a network connection.</p>
 
 <h3>1. Prayer-time and Hijri calendar data</h3>
 <p>The app downloads prayer times and Hijri calendar data from our static
-hosting on GitHub Pages (<code>successcall.github.io</code>). These are plain
+hosting on GitHub Pages (<code>successcall.github.io</code>). To use as little
+mobile data as possible, the app first checks that a connection is available
+and downloads only when needed. These are plain
 file downloads &mdash; the app sends no personal data. As with any website,
 the hosting provider (GitHub) automatically processes your <strong>IP
 address</strong> in its standard server logs to deliver the file. We do not
@@ -214,7 +249,8 @@ receive, store or have access to those logs.</p>
 <p>As described above, the masjid name, zone, district, iqamah times,
 prayer-schedule adjustments and display settings you configure are saved to
 Google Cloud Firestore, associated with an anonymous Firebase Authentication
-credential for the device &mdash; not with you personally. Google's handling
+credential for the device &mdash; not with you personally. The device
+information described above is saved in the same record. Google's handling
 of this data is governed by
 <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy
 Policy</a>.</p>
@@ -240,14 +276,21 @@ hall. Only the permissions below are ever requested:</p>
   <tbody>
     <tr><td>Internet / network state</td><td>Download prayer data, sync masjid settings</td></tr>
     <tr><td>Wake lock</td><td>Keep the display screen awake while showing prayer times</td></tr>
+    <tr><td>Turn screen on</td><td>Wake a sleeping TV before the &ldquo;keep the display open&rdquo; feature reopens the display</td></tr>
     <tr><td>Run at startup (receive boot completed)</td><td>Automatically relaunch the display after a power cut or reboot &mdash; important for unattended hall displays</td></tr>
     <tr><td>Display over other apps</td><td>Let the boot receiver bring the display back to the foreground automatically</td></tr>
-    <tr><td>Exact alarms</td><td>Fire scheduled display refreshes/alerts at the precise prayer minute</td></tr>
+    <tr><td>Exact alarms</td><td>Schedule the delayed relaunch after boot and the &ldquo;keep the display open&rdquo; check</td></tr>
   </tbody>
 </table>
 </div>
 <p>The app does <strong>not</strong> request location, camera, microphone,
 contacts, SMS or storage permissions.</p>
+<p><strong>Optional TV features.</strong> &ldquo;Keep the display open&rdquo;
+reopens the display if it has been away for about ten minutes. &ldquo;Use as TV
+home screen&rdquo; is off by default and only takes effect if you switch it on
+in Settings; the app then lists the TV's launcher apps on the device so it can
+hand back to them. The setup check and Wi-Fi shortcuts only open the device's
+own system settings screens. None of this sends information off the device.</p>
 <p>The app is built for Android phones/tablets, Android TV, Google TV and
 Android-based HDMI display boxes; it is excluded on Google Play from
 phone-class devices that do not fit a masjid-display use case, through Play
@@ -268,8 +311,13 @@ people.</p>
   <li>Masjid configuration records in Firestore are protected by database
   rules that only allow the device that created a masjid's record (identified
   by its anonymous credential) to update or delete it; anyone can read a
-  masjid's current display settings by its record code (so the display can
-  show them), but the full list of masjid records cannot be browsed.</li>
+  masjid's current display settings, including the device details above, if
+  they know its record code (so the display can show them), but the full list
+  of masjid records cannot be browsed. For that reason, do not share your
+  masjid's record code publicly.</li>
+  <li>The optional settings PIN is stored only on the device as a salted hash
+  and is never synced, because masjid records can be read by anyone with the
+  record code.</li>
   <li>Uninstalling the app removes all locally stored data from that device.
   To have a masjid's cloud record removed entirely, contact us using the
   details below with the masjid name and record code.</li>
@@ -281,11 +329,16 @@ people.</p>
   its local cache even if the cloud sync step fails or is unavailable; cloud
   sync only matters if you want several displays to share one masjid's
   settings.</li>
+  <li><strong>Protect settings with a PIN</strong> so others using the TV
+  remote cannot change them.</li>
   <li><strong>Reset the device's local settings</strong> at any time using
   <em>Reset App</em> in Settings.</li>
   <li><strong>Request deletion</strong> of a masjid's cloud record by
   contacting us with the masjid name and record code.</li>
 </ul>
+
+<p>Tapping the WhatsApp, phone or web links in the About screen opens that
+app or your browser, which then handles your data under its own policy.</p>
 
 <h2>Third-Party Services</h2>
 <div class="table-scroll">
