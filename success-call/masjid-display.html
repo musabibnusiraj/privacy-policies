@@ -108,7 +108,7 @@
 
 <header>
   <h1>Privacy Policy for Masjid Prayer Display SriLanka</h1>
-  <p class="updated">Last updated: 12 December 2026</p>
+  <p class="updated">Last updated: 14 December 2026</p>
   <p class="identity">App: <strong>Masjid Prayer Display SriLanka</strong> &middot;
   Developer: <strong>Aimzcode</strong> &middot;
   Package: <code>dev.aimzcode.successcall</code></p>
@@ -215,9 +215,10 @@ accounts, location, or the Wi-Fi network you use. The dashboard can also ask a
 display to check for an app update.</p>
 
 <h3>Activation code</h3>
-<p>During setup the app may ask for a short one-time activation code supplied
-by us. The app checks the code against our database and marks it as used by the
-display's anonymous credential. No personal information is involved.</p>
+<p>During setup the app may ask for a short activation code supplied by us.
+The app checks the code against our database and, for a one-time code, marks it
+as used by the display's anonymous credential. No personal information is
+involved.</p>
 
 <h3>Anonymous device credential (Firebase Authentication)</h3>
 <p>To control which device may create or update a masjid's record, the app
@@ -310,7 +311,8 @@ people.</p>
   device's app-private storage, protected by the operating system.</li>
   <li>Masjid configuration records in Firestore are protected by database
   rules that only allow the device that created a masjid's record (identified
-  by its anonymous credential) to update or delete it; anyone can read a
+  by its anonymous credential), or our authorised dashboard administrators and
+  the managers assigned to that masjid, to change it; anyone can read a
   masjid's current display settings, including the device details above, if
   they know its record code (so the display can show them), but the full list
   of masjid records cannot be browsed. For that reason, do not share your
