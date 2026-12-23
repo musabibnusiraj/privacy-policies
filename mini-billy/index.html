@@ -1119,7 +1119,7 @@
           </div>
           <div class="meta-chip">
             <span class="meta-chip-label">Last Updated</span>
-            <span class="meta-chip-val">December 23, 2026</span>
+            <span class="meta-chip-val">December 24, 2026</span>
           </div>
         </div>
       </header>
@@ -1382,8 +1382,9 @@
         <ul>
           <li><strong>Google Sign-In:</strong> If you choose it, Google confirms who you are and gives the App your basic account details (Section 7A). The App asks for no access to your Gmail, Drive, contacts or calendar.</li>
           <li><strong>Google barcode scanner (ML Kit), Android:</strong> Barcodes are read on the device, and the camera picture is not sent to Google. The library does send Google technical data for diagnostics and usage analytics: device model and Android version, app version, an identifier for the installation (not meant to identify you or your device), scanner speed, settings and error codes. See <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">Google&rsquo;s ML Kit data disclosure</a>.</li>
-          <li><strong>Google Firebase core library:</strong> It starts with the App. We do not use any Firebase service that collects data, such as Analytics, Crashlytics or Cloud Messaging.</li>
+          <li><strong>Google Firebase core library:</strong> Earlier versions start it with the App; newer versions do not include it. We do not use any Firebase service that collects data, such as Analytics, Crashlytics or Cloud Messaging.</li>
           <li><strong>Server address file:</strong> The App reads a small public file from our website, hosted by GitHub, that says where our server is. No account or shop data is sent; like any website, GitHub sees the IP address of the request.</li>
+          <li><strong>Product catalog and sample photos (newer versions):</strong> When you open the product catalog, or a sample product is shown, the App downloads the public product list and photos from GitHub and keeps a copy on your device. No account or shop data is sent; GitHub sees the IP address of the request and which files are downloaded.</li>
           <li><strong>Sign-in emails:</strong> One-time codes and sign-in links are delivered by our email provider, Spacemail, which handles your email address for that purpose.</li>
           <li><strong>Optional Google Sheets Catalog Import:</strong> If you choose to import product inventory from a public or shared Google Sheets document, the App sends a single direct HTTPS request to download that spreadsheet into your local device catalog. No merchant credentials or sales records are transmitted during this operation.</li>
           <li><strong>Native OS Share Sheet:</strong> If you choose to send reports (CSV/PDF) or backup files to WhatsApp, Gmail, Google Drive, or AirDrop, the transmission is handled directly by your device&rsquo;s operating system and the app you pick, under their respective privacy policies.</li>
