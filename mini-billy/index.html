@@ -836,7 +836,7 @@
 
     @media (max-width: 900px) {
       .layout-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .sidebar-wrapper {
         position: static;
@@ -858,6 +858,21 @@
       }
       h1 {
         font-size: 1.85rem;
+      }
+    }
+
+    /* Phones: the header row has room for the name, Contents and Contact only */
+    @media (max-width: 560px) {
+      .site-nav-container {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+      .nav-actions {
+        gap: 8px;
+      }
+      .nav-actions .btn-secondary,
+      .brand-subtitle {
+        display: none;
       }
     }
 
@@ -1059,7 +1074,7 @@
         </div>
         <div class="info-row">
           <span>Effective:</span>
-          <strong>Dec 22, 2026</strong>
+          <strong>Dec 23, 2026</strong>
         </div>
         <div class="info-row">
           <span>Status:</span>
@@ -1082,7 +1097,7 @@
             <span class="compliance-badge-dot"></span>
             Official Store Compliance Policy
           </div>
-          <span class="version-badge">Version 1.0</span>
+          <span class="version-badge">App version 1.2</span>
           <span class="version-badge">Android &amp; iOS</span>
         </div>
         
@@ -1100,11 +1115,11 @@
           </div>
           <div class="meta-chip">
             <span class="meta-chip-label">Effective Date</span>
-            <span class="meta-chip-val">December 22, 2026</span>
+            <span class="meta-chip-val">December 23, 2026</span>
           </div>
           <div class="meta-chip">
             <span class="meta-chip-label">Last Updated</span>
-            <span class="meta-chip-val">December 22, 2026</span>
+            <span class="meta-chip-val">December 23, 2026</span>
           </div>
         </div>
       </header>
@@ -1139,7 +1154,7 @@
           <div class="highlight-stat-icon icon-amber">&#9729;</div>
           <div>
             <div class="highlight-stat-title">Optional Cloud Sync</div>
-            <div class="highlight-stat-desc">Google Sign-In and cloud sync are only activated if you choose to sign in on optional paid tiers.</div>
+            <div class="highlight-stat-desc">Cloud backup and sync stay off until you turn them on, on a plan that includes them (Cloud Team and Multi-Store).</div>
           </div>
         </div>
       </div>
@@ -1172,8 +1187,8 @@
         </h2>
         <p>Mini Billy operates locally on your smartphone or tablet. <strong>AIMZCODE never collects:</strong></p>
         <ul>
-          <li><strong>No Passwords:</strong> You sign in with Google or with a one-time code sent to your email; we never see or store a password. What signing in shares is listed in Section 7A.</li>
-          <li><strong>No Analytics or Tracking IDs:</strong> We do not integrate third-party mobile measurement partners (MMPs), advertising trackers, or tracking SDKs (such as Google Firebase Analytics, Facebook SDK, Adjust, AppsFlyer, etc.).</li>
+          <li><strong>No Passwords:</strong> You sign in with Google or with a one-time code sent to your email; we never see or store a password. If you protect cloud backups with a passphrase, the passphrase stays with you: we never receive it and cannot recover it. What signing in shares is listed in Section 7A.</li>
+          <li><strong>No Analytics or Tracking by Us:</strong> We do not integrate third-party mobile measurement partners (MMPs), advertising trackers, or tracking SDKs (such as Google Firebase Analytics, Facebook SDK, Adjust, AppsFlyer, etc.). On Android, Google&rsquo;s barcode scanner library sends Google technical diagnostics about the scanner itself; see Section 7.</li>
           <li><strong>No Location Data:</strong> The App does not track, collect, or store your precise (GPS) or approximate geographic location.</li>
           <li><strong>No Payment Card Numbers:</strong> We never see or store your card details for plan purchases; those are handled by Google Play, the Apple App Store, or your bank (Section 7A). While the App lets you record that a customer paid via card, bank transfer, or QR Pay for bookkeeping purposes, <em>the App does not process card numbers, CVVs, PINs, or financial transactions</em>. Cash and card processing remains entirely external to the App.</li>
           <li><strong>No Advertising Identifiers:</strong> We do not read or transmit the Google Advertising ID (GAID) or Apple Identifier for Advertisers (IDFA).</li>
@@ -1186,16 +1201,17 @@
           <span class="section-title-wrap">3. Data Processed &amp; Stored Locally on Your Device</span>
           <a href="#section-3" class="anchor-copy-btn" title="Copy link to this section">&#128279;</a>
         </h2>
-        <p>Any data you enter into Mini Billy remains inside the App&rsquo;s sandboxed local storage on your device. This data includes:</p>
+        <p>Any data you enter into Mini Billy is kept inside the App&rsquo;s sandboxed local storage on your device. It leaves the device only if you share or export it yourself, or turn on cloud backup and sync (Section 7A). This data includes:</p>
         <ul>
           <li><strong>Product Catalog:</strong> Item names, categories, variants (size, colour), prices, cost prices, SKUs, barcodes, and units of measurement.</li>
           <li><strong>Product &amp; Shop Images:</strong> Product photos, shop logo, and merchant payment QR codes selected by you from your device&rsquo;s camera or photo library.</li>
           <li><strong>Sales &amp; Transaction History:</strong> Order numbers, timestamps, purchased products, quantities, discounts, tax rates, payment methods chosen (e.g., Cash, Card, Credit, QR Pay), and refunds or corrections.</li>
           <li><strong>Customer Records:</strong> Optional customer names, phone numbers, customer classification tiers (e.g., wholesaler, retailer, consumer), customer balances, and credit/debt transaction logs that you manually input.</li>
           <li><strong>Daily Cash Closing Reports:</strong> Shift and daily cash counts, expected cash totals, and closing notes.</li>
-          <li><strong>Store Configuration:</strong> Shop name, shop address, contact phone number, receipt header/footer messages, and preferred currency (e.g., Rs, $, &euro;, etc.) and language settings (English, Tamil, Sinhala).</li>
+          <li><strong>Store Configuration:</strong> Shop name, shop address, contact phone number, the bank details and payment QR code you choose to show to customers, receipt header/footer messages, preferred currency (e.g., Rs, $, &euro;, etc.) and language settings (English, Tamil, Sinhala, Arabic).</li>
+          <li><strong>Owner PIN:</strong> If you set one, it is stored only in scrambled (hashed) form.</li>
         </ul>
-        <p>This information is stored in a private local file (<code>mini_pos.json</code>) managed exclusively by your device&rsquo;s operating system.</p>
+        <p>This information is stored in private local files (<code>mini_pos.json</code>, one for each store on the device) that other apps cannot read.</p>
       </section>
 
       <!-- SECTION 4 -->
@@ -1221,16 +1237,16 @@
                 <td><strong>Camera</strong><br/><code>CAMERA</code> / <code>NSCameraUsageDescription</code></td>
                 <td>Android &amp; iOS</td>
                 <td>Used exclusively when you tap the camera scan button to scan product barcodes/QR codes, or take a picture of a product directly from the product edit screen.</td>
-                <td><span class="badge badge-none">None &ndash; 100% Local</span><br/>Frames are processed in real-time on-device; no images or video streams are ever transmitted over the network.</td>
+                <td><span class="badge badge-none">Scanning: on the device</span><br/>Camera frames are read on the device and never sent anywhere. A product photo you take stays on the device unless you turn on cloud backup and sync.</td>
               </tr>
               <tr>
                 <td><strong>Photo Library / Media</strong><br/><code>NSPhotoLibraryUsageDescription</code> / Photo Picker</td>
                 <td>Android &amp; iOS</td>
                 <td>Used solely when you choose to attach an existing picture to a product, upload your business logo for printed receipts, or attach your merchant payment QR code.</td>
-                <td><span class="badge badge-none">None &ndash; 100% Local</span><br/>The App only accesses files you explicitly choose. Other personal photos remain untouched.</td>
+                <td><span class="badge badge-none">On the device by default</span><br/>The App only accesses files you explicitly choose. The pictures you choose are uploaded only if you turn on cloud backup and sync. Other personal photos remain untouched.</td>
               </tr>
               <tr>
-                <td><strong>Bluetooth</strong><br/><code>BLUETOOTH</code>, <code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_SCAN</code> / <code>NSBluetoothAlwaysUsageDescription</code></td>
+                <td><strong>Bluetooth</strong><br/><code>BLUETOOTH</code>, <code>BLUETOOTH_ADMIN</code>, <code>BLUETOOTH_CONNECT</code>, <code>BLUETOOTH_SCAN</code> / <code>NSBluetoothAlwaysUsageDescription</code></td>
                 <td>Android &amp; iOS</td>
                 <td>Used solely to discover and pair with your ESC/POS thermal receipt printers (58mm / 80mm) to print receipts and barcode labels.</td>
                 <td><span class="badge badge-none">None &ndash; Local Peripheral</span><br/>Communication is strictly between your phone and your thermal printer. No data leaves the local Bluetooth connection.</td>
@@ -1238,8 +1254,26 @@
               <tr>
                 <td><strong>File Storage &amp; Sharing</strong><br/><code>path_provider</code>, <code>file_picker</code>, <code>share_plus</code></td>
                 <td>Android &amp; iOS</td>
-                <td>Used when you initiate: (1) creating or restoring a full JSON backup file, (2) importing/exporting product catalogs via CSV, backing up to or restoring from your own Google Drive (Offline Pro and above), (3) sharing PDF or image receipts and sales reports to your printer, WhatsApp, or email.</td>
+                <td>Used when you initiate: (1) creating or restoring a full JSON backup file, (2) importing/exporting product catalogs via CSV, (3) sharing backups, PDF or image receipts and sales reports to an app you pick, such as your printer, WhatsApp, email or Google Drive.</td>
                 <td><span class="badge badge-user">User-Initiated Only</span><br/>Exported files are only transferred if and when you choose to share them using your device&rsquo;s native OS Share Sheet.</td>
+              </tr>
+              <tr>
+                <td><strong>Internet</strong><br/><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td>
+                <td>Android</td>
+                <td>Used to sign you in, check your plan, keep the Free plan&rsquo;s counts and, if you turn it on, back up and sync. Selling works without a connection.</td>
+                <td><span class="badge badge-user">See Sections 7 and 7A</span><br/>Everything is sent over an encrypted connection (HTTPS).</td>
+              </tr>
+              <tr>
+                <td><strong>Google Play Billing</strong><br/><code>com.android.vending.BILLING</code></td>
+                <td>Android</td>
+                <td>Lets Google Play take the payment when plans are sold inside the App.</td>
+                <td><span class="badge badge-user">Handled by Google Play</span><br/>We never receive your card details.</td>
+              </tr>
+              <tr>
+                <td><strong>Fingerprint / Face</strong><br/><code>USE_BIOMETRIC</code>, <code>USE_FINGERPRINT</code></td>
+                <td>Android</td>
+                <td>Added by a software library the App includes. The App itself has no fingerprint or face feature.</td>
+                <td><span class="badge badge-none">None</span><br/>The App never reads or receives fingerprints or face data.</td>
               </tr>
             </tbody>
           </table>
@@ -1272,24 +1306,24 @@
             <tbody>
               <tr>
                 <td><strong>Personal Info</strong><br/>(Name, Email, Phone, Address)</td>
-                <td>Your email address, and your name with Google Sign-In (sign-in is required on every plan)</td>
+                <td>Your email address and user ID, and your name with Google Sign-In (sign-in is required on every plan). Names, phone numbers and addresses of your shop and customers: only if you turn on cloud backup and sync.</td>
                 <td>No (stored on our own server, rented from Contabo)</td>
                 <td>Yes (customer directory and shop profile stay on the device unless you turn on cloud sync)</td>
-                <td><span class="badge badge-user">Email and name: for account management</span></td>
+                <td><span class="badge badge-user">Email, user ID: required</span><br/><span class="badge badge-user">Name, phone, address: optional</span><br/>App functionality; account management for your email, user ID and name</td>
               </tr>
               <tr>
-                <td><strong>Financial Info</strong><br/>(Sales, Receipts, Debt Ledger)</td>
-                <td>Only if you turn on cloud backup and sync (Cloud Team and Multi-Store)</td>
+                <td><strong>Financial Info</strong><br/>(Sales, Debts, Shop Bank Details, Plan Purchases)</td>
+                <td>Sales, debts and the shop bank details you save: only if you turn on cloud backup and sync (Cloud Team and Multi-Store). Purchase history: only if you get a paid plan.</td>
                 <td>No (stored on our own server, rented from Contabo)</td>
                 <td>Yes (stays on the device unless you turn on cloud backup and sync)</td>
-                <td><span class="badge badge-user">Only with cloud backup and sync: app functionality</span></td>
+                <td><span class="badge badge-user">Optional</span><br/>App functionality; account management for purchase history</td>
               </tr>
               <tr>
                 <td><strong>Photos &amp; Videos</strong><br/>(Product &amp; Logo Images)</td>
                 <td>Only if you turn on cloud backup and sync (Cloud Team and Multi-Store)</td>
                 <td>No (stored on our own server, rented from Contabo)</td>
                 <td>Yes (stays on the device unless you turn on cloud backup and sync)</td>
-                <td><span class="badge badge-user">Only with cloud backup and sync: app functionality</span></td>
+                <td><span class="badge badge-user">Optional: app functionality</span></td>
               </tr>
               <tr>
                 <td><strong>Location</strong></td>
@@ -1299,23 +1333,30 @@
                 <td><span class="badge badge-none">No Data Collected</span></td>
               </tr>
               <tr>
-                <td><strong>Device or Other IDs</strong><br/>(IMEI, GAID, IP)</td>
-                <td>On the Free plan, an app-specific device identifier (Android ID), used only to keep the Free plan&rsquo;s product and sale counts. Never IMEI, GAID or other advertising IDs.</td>
+                <td><strong>Device or Other IDs</strong></td>
+                <td>On the Free plan, an app-specific device identifier (Android ID), used only to keep the Free plan&rsquo;s product and sale counts. On Android, Google&rsquo;s barcode scanner library also uses an identifier for the installation (Section 7). Never IMEI, GAID or other advertising IDs.</td>
                 <td>No</td>
                 <td>No</td>
-                <td><span class="badge badge-user">Device ID: app functionality and fraud prevention only</span></td>
+                <td><span class="badge badge-user">Required</span><br/>App functionality and fraud prevention; analytics by Google&rsquo;s scanner library</td>
               </tr>
               <tr>
-                <td><strong>App Activity &amp; Analytics</strong></td>
-                <td>On the Free plan, only the number of products and sales made (never their contents). No analytics.</td>
+                <td><strong>App Activity</strong></td>
+                <td>On the Free plan, the number of products and sales made (never their contents). Your other shop records (products, stock, settings): only if you turn on cloud backup and sync.</td>
+                <td>No</td>
+                <td>Yes (stays on the device unless you turn on cloud backup and sync)</td>
+                <td><span class="badge badge-user">Counts: required</span><br/><span class="badge badge-user">Shop records: optional</span><br/>App functionality; fraud prevention for the counts</td>
+              </tr>
+              <tr>
+                <td><strong>App Info &amp; Performance</strong><br/>(Diagnostics)</td>
+                <td>Not by us. On Android, Google&rsquo;s barcode scanner library sends Google technical diagnostics (Section 7).</td>
                 <td>No</td>
                 <td>No</td>
-                <td><span class="badge badge-user">Counts: app functionality and fraud prevention only</span></td>
+                <td><span class="badge badge-user">Diagnostics: analytics by Google&rsquo;s scanner library</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p><strong>Summary for Google Play:</strong> Sign-in is required. We collect your <strong>email address, name (with Google Sign-In) and user ID</strong>; on the Free plan also an <strong>app-specific device ID</strong> and the <strong>number of products and sales you have made</strong> (app functionality and fraud prevention); and <strong>purchase history</strong> (purchase history only if you buy a plan; for account management and app functionality), and if you turn on cloud sync on a plan that includes it we store the <strong>business data you sync</strong> (app functionality). Data is encrypted in transit and you can request deletion in the App or by email. Data is not sold and not used for advertising.</p>
+        <p><strong>Summary for Google Play:</strong> Sign-in is required. We collect your <strong>email address and user ID</strong>, and your <strong>name</strong> with Google Sign-In (app functionality and account management); on the Free plan also an <strong>app-specific device ID</strong> and the <strong>number of products and sales you have made</strong> (app functionality and fraud prevention); <strong>purchase history</strong> only if you get a paid plan; and, only if you turn on cloud backup and sync on a plan that includes it, the <strong>business data you sync</strong>, including customer details, sales, debts, shop bank details and photos (app functionality). On Android, Google&rsquo;s barcode scanner library sends Google technical diagnostics. Data is encrypted in transit and you can request deletion in the App or by email. Data is not sold and not used for advertising.</p>
       </section>
 
       <!-- SECTION 6 -->
@@ -1337,10 +1378,15 @@
           <span class="section-title-wrap">7. Third-Party Services &amp; Network Activity</span>
           <a href="#section-7" class="anchor-copy-btn" title="Copy link to this section">&#128279;</a>
         </h2>
-        <p>Mini Billy is designed to work offline. It contacts our servers to sign you in, check your plan, send the Free plan&rsquo;s counts and, if enabled, back up and sync, as described in Section 7A; otherwise it makes network requests only on your direct action. The user-initiated interactions are:</p>
+        <p>Mini Billy is designed to work offline. It contacts our server to sign you in, check your plan, send the Free plan&rsquo;s counts and, if enabled, back up and sync, as described in Section 7A. These other services are also involved:</p>
         <ul>
-          <li><strong>Optional Google Sheets Catalog Import:</strong> If you choose to import product inventory from a public or shared Google Sheets document, the App sends a single direct HTTP request to download that public spreadsheet data into your local device catalog. No merchant credentials or sales records are transmitted during this operation.</li>
-          <li><strong>Native OS Share Sheet:</strong> If you choose to export reports (CSV/PDF) or backup files using WhatsApp, Gmail, Google Drive, or AirDrop, the transmission is handled directly by your device&rsquo;s operating system and chosen third-party application under their respective privacy policies.</li>
+          <li><strong>Google Sign-In:</strong> If you choose it, Google confirms who you are and gives the App your basic account details (Section 7A). The App asks for no access to your Gmail, Drive, contacts or calendar.</li>
+          <li><strong>Google barcode scanner (ML Kit), Android:</strong> Barcodes are read on the device, and the camera picture is not sent to Google. The library does send Google technical data for diagnostics and usage analytics: device model and Android version, app version, an identifier for the installation (not meant to identify you or your device), scanner speed, settings and error codes. See <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener">Google&rsquo;s ML Kit data disclosure</a>.</li>
+          <li><strong>Google Firebase core library:</strong> It starts with the App. We do not use any Firebase service that collects data, such as Analytics, Crashlytics or Cloud Messaging.</li>
+          <li><strong>Server address file:</strong> The App reads a small public file from our website, hosted by GitHub, that says where our server is. No account or shop data is sent; like any website, GitHub sees the IP address of the request.</li>
+          <li><strong>Sign-in emails:</strong> One-time codes and sign-in links are delivered by our email provider, Spacemail, which handles your email address for that purpose.</li>
+          <li><strong>Optional Google Sheets Catalog Import:</strong> If you choose to import product inventory from a public or shared Google Sheets document, the App sends a single direct HTTPS request to download that spreadsheet into your local device catalog. No merchant credentials or sales records are transmitted during this operation.</li>
+          <li><strong>Native OS Share Sheet:</strong> If you choose to send reports (CSV/PDF) or backup files to WhatsApp, Gmail, Google Drive, or AirDrop, the transmission is handled directly by your device&rsquo;s operating system and the app you pick, under their respective privacy policies.</li>
         </ul>
       </section>
 
@@ -1350,7 +1396,7 @@
           <span class="section-title-wrap">7A. Accounts, Cloud &amp; Paid Plans</span>
           <a href="#section-7a" class="anchor-copy-btn" title="Copy link to this section">&#128279;</a>
         </h2>
-        <p>Mini Billy offers four plans. Signing in is <strong>required on every plan</strong>, with <strong>Google Sign-In</strong> or a one-time code sent to your email. The <strong>Free</strong> plan includes 20 products and 20 sales in all; to keep that limit when the App is reinstalled, our server keeps the number of products and sales made for your account and for your device (an app-specific Android ID), never their contents. Backing up to Google Drive needs sign-in on every plan. <strong>Free</strong> and <strong>Offline Pro</strong> work offline; <strong>Cloud Team</strong> and <strong>Multi-Store</strong> add cloud backup and sync. Cloud features stay off until you turn them on.</p>
+        <p>Mini Billy offers four plans. Signing in is <strong>required on every plan</strong>, with <strong>Google Sign-In</strong> or a one-time code sent to your email. The <strong>Free</strong> plan includes 20 products and 20 sales in all; to keep that limit when the App is reinstalled, our server keeps the number of products and sales made for your account and for your device (an app-specific Android ID), never their contents. <strong>Free</strong> and <strong>Offline Pro</strong> work offline; <strong>Cloud Team</strong> and <strong>Multi-Store</strong> add cloud backup and sync. Cloud features stay off until you turn them on.</p>
 
         <div class="table-container">
           <table>
@@ -1365,17 +1411,17 @@
               <tr>
                 <td><span class="badge badge-tier">Free</span></td>
                 <td>Required</td>
-                <td>Your email address, name (with Google Sign-In) and user ID; an app-specific device ID and the number of products and sales you have made (not their contents); backup files to your own Google Drive if you use that.</td>
+                <td>Your email address, name (with Google Sign-In) and user ID; an app-specific device ID and the number of products and sales you have made (not their contents).</td>
               </tr>
               <tr>
                 <td><span class="badge badge-local">Offline Pro</span><br/><small style="color:var(--text-muted);">(One-time purchase)</small></td>
                 <td>Required; works offline after activation</td>
-                <td>Your email address, name (with Google Sign-In) and user ID, and licence status. If you use Google Drive backup, backup files go to your own Google Drive.</td>
+                <td>Your email address, name (with Google Sign-In) and user ID, and licence status.</td>
               </tr>
               <tr>
                 <td><span class="badge badge-none">Cloud Team</span><br/><small style="color:var(--text-muted);">(Yearly plan)</small></td>
                 <td>Required; up to 5 users on one account</td>
-                <td>Your email address, licence status, and, when cloud backup and sync is on, your shop data (below).</td>
+                <td>Your email address, name (with Google Sign-In) and user ID, licence status, and, when cloud backup and sync is on, your shop data (below).</td>
               </tr>
               <tr>
                 <td><span class="badge badge-user">Multi-Store</span><br/><small style="color:var(--text-muted);">(Yearly plan)</small></td>
@@ -1388,23 +1434,28 @@
 
         <h3>What we collect when you sign in</h3>
         <ul>
-          <li><strong>Google account details</strong> shared by Google Sign-In: your email address, name and Google user ID. We use them to sign you in and link your plan to you. We never receive your Google password.</li>
+          <li><strong>Your email address and user ID</strong>, to sign you in and link your plan to you.</li>
+          <li><strong>Google account details</strong>, if you use Google Sign-In: your email address, name and Google user ID, and the web link to your Google profile picture if Google includes it. We never receive your Google password.</li>
+          <li><strong>Sign-in and connection records:</strong> when you signed in and last used the App online, and, as servers normally record, the IP address and the type of device or app. We use them for security and to keep the service running, not to locate or profile you.</li>
           <li><strong>Plan and purchase status</strong> (plan, start and end date, and a purchase reference), to unlock the features you paid for. We do not receive your card number.</li>
           <li><strong>Staff users</strong> (Cloud Team and Multi-Store): the names or emails and roles of the people you add to your account, as you enter them.</li>
-          <li><strong>Shop data you sync</strong>, only when you turn on cloud backup and sync: your products, sales, customers and debts, stock records, settings, and photos. This is business data you entered; we use it only to back up, restore and sync it for you and your users. We do not read it for advertising or profiling, and we do not sell it.</li>
+          <li><strong>Shop data you sync</strong>, only when you turn on cloud backup and sync: your products, sales, customers (names, phone numbers and notes) and their debts, stock records, photos, and shop settings, including your shop&rsquo;s name, phone number, address, bank details and payment QR code. This is business data you entered; we use it only to back up, restore and sync it for you and your users. We do not read it for advertising or profiling, and we do not sell it.</li>
+          <li><strong>Devices that sync:</strong> a random ID for each device, whether it is Android or iOS, the App version and the last sync time, so that you can see and manage your devices.</li>
         </ul>
 
         <h3>How plans are paid for</h3>
         <ul>
-          <li><strong>Google Play or Apple App Store billing:</strong> payment is handled entirely by Google or Apple under their terms and privacy policies. We receive a purchase confirmation and reference, not your card or bank details.</li>
+          <li><strong>Google Play or Apple App Store billing</strong> (when plans are sold inside the App): payment is handled entirely by Google or Apple under their terms and privacy policies. We receive a purchase confirmation and reference, not your card or bank details. We use <strong>RevenueCat</strong> to check purchases; it receives your user ID and the purchase details.</li>
           <li><strong>Bank transfer</strong> (not offered in the App; only when arranged with us directly): you send us the payment slip or reference. We use it only to confirm the payment and activate your plan, and keep payment records as long as accounting and tax rules require.</li>
         </ul>
 
         <h3>Where cloud data is stored and who processes it</h3>
-        <p>Sign-in, plan status and (for Cloud Team and Multi-Store) synced shop data are stored on our own server. We run the server software ourselves (the open-source Supabase platform) on a server we rent from the hosting company <strong>Contabo GmbH</strong> (Germany), which acts as our data processor and handles the data only to keep the server running. Data is encrypted in transit (HTTPS/TLS) and access is limited so that each account can read only its own data. Backups you send to <strong>your own Google Drive</strong> are stored by Google in your Drive; the App asks Google for access only to the backup files it creates, and you can remove that access at any time in your Google Account settings.</p>
+        <p>Sign-in, plan status and (for Cloud Team and Multi-Store) synced shop data are stored on our own server. We run the server software ourselves (the open-source Supabase platform) on a server we rent from the hosting company <strong>Contabo GmbH</strong> (Germany), which acts as our data processor and handles the data only to keep the server running. Data is encrypted in transit (HTTPS/TLS) and access is limited so that each account can read only its own data.</p>
+        <p>To protect against data loss, the server is copied every night to encrypted backups kept with <strong>Cloudflare</strong>, which cannot read them. You can also protect your own cloud backups with a passphrase in the App (More &rsaquo; Backup &amp; restore); then not even we can open them, and they cannot be restored without it.</p>
+        <p>The App does not connect to your Google Drive. If you save a backup file there through your device&rsquo;s share menu, it is stored by Google in your own Drive, and we have no access to it.</p>
 
         <h3>Offline use</h3>
-        <p>On Offline Pro, Cloud Team and Multi-Store the App always works from a database on your device, so a lost connection never stops you from selling. While offline it keeps working on that local data for a limited time. When the internet returns, the App automatically checks your plan again and, on Cloud Team and Multi-Store, syncs the changes made offline to the cloud. On Offline Pro, the re-check confirms your licence and sends any pending Google Drive backup.</p>
+        <p>On every plan the App works from a database on your device, so a lost connection never stops you from selling. <strong>Offline Pro</strong> keeps working offline after it is activated. <strong>Cloud Team</strong> and <strong>Multi-Store</strong> need to check your plan online at least once every 7 days. When the internet returns, the App checks your plan again and, on Cloud Team and Multi-Store, syncs the changes made offline to the cloud.</p>
 
         <h3>Your choices</h3>
         <ul>
@@ -1421,7 +1472,7 @@
           <a href="#section-8" class="anchor-copy-btn" title="Copy link to this section">&#128279;</a>
         </h2>
         <h3>Data Ownership &amp; Retention</h3>
-        <p>Because all data is stored on your device, you maintain full and absolute ownership of your business data. Data is retained on your device for as long as you keep the App installed.</p>
+        <p>Your shop data is stored on your device, and you keep full ownership of it, including any copy you sync. Data is retained on your device for as long as you keep the App installed.</p>
 
         <h3>Local Backups</h3>
         <p>Mini Billy includes built-in safeguards to protect your business records against accidental loss:</p>
@@ -1434,7 +1485,15 @@
         <p>In compliance with Google Play&rsquo;s Data Deletion Policy and Apple&rsquo;s User Privacy Guidelines:</p>
         <ul>
           <li>If you never signed in, we hold no account or server data, so there is nothing for us to delete.</li>
-          <li>If you created an account, you can <strong>delete your account in the App</strong> (More &rsaquo; Account &rsaquo; Delete account), or email us at the address in Section 12. We delete your account, plan record and all synced cloud data within 30 days, except payment records we must keep for accounting or tax law, and the Free plan&rsquo;s product and sale counts (two numbers kept against your email address and device ID, with no shop data), which we keep so that the Free plan&rsquo;s limits cannot be reset by deleting and re-creating an account. Data on your own devices and in your own Google Drive is not affected; you can delete it yourself.</li>
+          <li>If you created an account, you can <strong>delete your account in the App</strong> (More &rsaquo; Account &rsaquo; Delete account), or email us at the address in Section 12. We delete your account, plan record and all synced cloud data, including photos and cloud backups, within 30 days. Data on your own devices and in your own Google Drive is not affected; you can delete it yourself.</li>
+          <li>After an account is deleted we keep only:
+            <ul>
+              <li>payment records we must keep for accounting or tax law;</li>
+              <li>the Free plan&rsquo;s product and sale counts (two numbers kept against your email address and device ID, with no shop data), so that the Free plan&rsquo;s limits cannot be reset by deleting and re-creating an account;</li>
+              <li>a short record that the account was deleted (email address, user ID and date), for security and to answer questions about the deletion;</li>
+              <li>copies in our encrypted server backups, which are removed automatically within about 6 months and are used only to recover from a server failure.</li>
+            </ul>
+          </li>
           <li>If a yearly plan ends and is not renewed, synced cloud data is kept for 30 days so you can renew or download it, then deleted.</li>
           <li>To completely and permanently delete all data stored in Mini Billy, delete the data on your device by <strong>clearing the App Storage / Cache</strong> in your device&rsquo;s Settings or <strong>uninstall the App</strong>. All local databases, catalogs, customer lists, and backup files stored within the App&rsquo;s sandboxed directory will be immediately and irreversibly erased.</li>
         </ul>
